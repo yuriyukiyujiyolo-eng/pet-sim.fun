@@ -1,10 +1,13 @@
 import Link from "next/link";
 
-const links: { href: string; label: string }[] = [
+const GITHUB_URL = "https://github.com/yuriyukiyujiyolo-eng/pet-sim.fun";
+
+const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/world", label: "World" },
   { href: "/main", label: "Companion" },
   { href: "/story", label: "Story" },
   { href: "/journal", label: "Journal" },
+  { href: GITHUB_URL, label: "GitHub", external: true },
 ];
 
 export default function RealmNav({ active }: { active?: string }) {
@@ -19,19 +22,28 @@ export default function RealmNav({ active }: { active?: string }) {
       <ul className="flex items-center gap-5 text-[10px] uppercase tracking-[0.3em] text-white/55 sm:gap-8">
         {links.map((l) => {
           const isActive = active === l.href;
+          const className = `transition-colors ${
+            isActive ? "text-white" : "hover:text-white/90"
+          }`;
           return (
             <li key={l.href}>
-              <Link
-                href={l.href}
-                className={`transition-colors ${
-                  isActive ? "text-white" : "hover:text-white/90"
-                }`}
-              >
-                {l.label}
-                {isActive && (
-                  <span className="mx-auto mt-1 block h-px w-6 bg-white/60" />
-                )}
-              </Link>
+              {l.external ? (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                >
+                  {l.label}
+                </a>
+              ) : (
+                <Link href={l.href} className={className}>
+                  {l.label}
+                  {isActive && (
+                    <span className="mx-auto mt-1 block h-px w-6 bg-white/60" />
+                  )}
+                </Link>
+              )}
             </li>
           );
         })}

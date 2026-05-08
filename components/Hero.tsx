@@ -39,6 +39,16 @@ export default function Hero() {
               Journal
             </Link>
           </li>
+          <li>
+            <a
+              href="https://github.com/yuriyukiyujiyolo-eng/pet-sim.fun"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              GitHub
+            </a>
+          </li>
         </ul>
         <Link
           href="/enter"
